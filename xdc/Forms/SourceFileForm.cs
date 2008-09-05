@@ -1,6 +1,6 @@
 /*
  * Copyright (C), 2007, Mathieu Kooiman < xdc@scriptorama.nl> 
- * $Id$
+ * $Id: SourceFileForm.cs 20 2007-04-30 07:47:59Z mathieuk $
  * 
  * This file is part of XDebugClient.
  *
@@ -62,6 +62,12 @@ namespace xdc.Forms
             this.textEditor.Document.BookmarkManager.Added += new ICSharpCode.TextEditor.Document.BookmarkEventHandler(OnBookmarkAdded);        
         }
 
+		// Lexikos: AutoHotkey syntax highlighting.
+        static SourceFileForm()
+        {
+            HighlightingManager.Manager.AddSyntaxModeFileProvider(new Syntax.AhkSyntaxModeProvider());
+        }
+
         public void LoadFile(string filename)
         {           
             this.textEditor.LoadFile(filename);
@@ -86,6 +92,12 @@ namespace xdc.Forms
         public ICSharpCode.TextEditor.Document.BookmarkManager getBookmarkManager()
         {
             return this.textEditor.Document.BookmarkManager;
+        }
+
+        // Lexikos
+        public ICSharpCode.TextEditor.Document.IDocument getDocument()
+        {
+            return this.textEditor.Document;
         }
 
         private void setLineColor(int lineNumber, Color color)
@@ -239,7 +251,8 @@ namespace xdc.Forms
         {
             this.textEditor.BeginUpdate();
 
-            this.textEditor.Document.HighlightingStrategy = ICSharpCode.TextEditor.Document.HighlightingStrategyFactory.CreateHighlightingStrategy("PHP");
+			// Lexikos: Use AHK syntax highlighting.
+            this.textEditor.Document.HighlightingStrategy = ICSharpCode.TextEditor.Document.HighlightingStrategyFactory.CreateHighlightingStrategy("AHK");
 
             this.textEditor.Text = sourceCode;
 

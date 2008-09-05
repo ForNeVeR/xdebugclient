@@ -1,6 +1,6 @@
 /*
  * Copyright (C), 2007, Mathieu Kooiman < xdc@scriptorama.nl> 
- * $Id$
+ * $Id: MainForm.cs 19 2007-04-30 07:44:15Z mathieuk $
  * 
  * This file is part of XDebugClient.
  *
@@ -147,6 +147,9 @@ namespace xdc
             this.ToggleMenuItems(false);
 
             _statusFrm.WriteStatusLine("(!) Debugging session terminated.");
+
+			// Lexikos: Begin listening automatically.
+            startListeningToolStripMenuItem_Click(this, null);
         }
 
         private void WriteDebugLine(string line)
@@ -169,7 +172,8 @@ namespace xdc
             if (_CurrentLocation.line != -1)
             {
                 xdc.Forms.SourceFileForm previousFile = _fileMgr.getFormByRemoteFilename(_CurrentLocation.filename);
-                previousFile.RemoveActiveMark();
+                if (previousFile != null) // Lexikos: Check for null!
+                    previousFile.RemoveActiveMark();
             }
 
             _CurrentLocation.line = location.line;
@@ -478,6 +482,18 @@ namespace xdc
             string localFilename = _fileMgr.GetLocalFilename(f.getFilename());
 
             _fileMgr.Remove(localFilename);
+            
+            // Lexikos~
+            ICSharpCode.TextEditor.Document.IDocument document = f.getDocument();
+            // Remove this file's breakpoints from _breakpointMgr since otherwise
+            //  a) the file text is kept in memory, and
+            //  b) if the file is reopened, it has invisible breakpoints.
+            _breakpointMgr.Breakpoints.RemoveAll(
+                delegate(Breakpoint breakpoint)
+                {
+                    return breakpoint.Document == document;
+                });
+            // ~L
 
             closeToolStripMenuItem.Enabled = _fileMgr.HasOpenFiles;
             
@@ -498,6 +514,9 @@ namespace xdc
         {
             _callstackFrm.Show(this.dockPanel, DockState.DockBottom);
             _statusFrm.Show(_callstackFrm.Pane, _callstackFrm);
+            
+			// Lexikos: Continue listening automatically.
+            startListeningToolStripMenuItem_Click(this, null);
         }
        
         private void runToolStripMenuItem_Click(object sender, EventArgs e)

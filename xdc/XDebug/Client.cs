@@ -1,6 +1,6 @@
 /*
  * Copyright (C), 2007, Mathieu Kooiman < xdc@scriptorama.nl> 
- * $Id$
+ * $Id: Client.cs 10 2007-04-29 13:39:20Z mathieuk $
  * 
  * This file is part of XDebugClient.
  *
@@ -38,7 +38,7 @@ namespace xdc.XDebug
     public class Client
     {
         const string supportedProtocolVersion = "1.0";
-        const string supportedLanguage = "php";
+        const string supportedLanguage = "ahk1"; // Lexikos: Changed from "php"
 
         const string FatalErrorExceptionName = "Fatal error";
         const string NoticeExceptionName = "Notice";
@@ -584,21 +584,22 @@ namespace xdc.XDebug
                 }
             }
 
-            if (d.Attributes["language"] != null)
-            {
-                string remoteLanguage = d.Attributes["language"].Value;
+			// Lexikos: Don't bail out; may as well try to support whatever language.
+            //if (d.Attributes["language"] != null)
+            //{
+            //    string remoteLanguage = d.Attributes["language"].Value;
 
-                if (remoteLanguage.ToLower() != supportedLanguage)
-                {
-                    throw new Exception(
-                        String.Format(
-                            "Expected language '{0}' but got '{1}' which is not supported.",
-                            supportedLanguage,
-                            remoteLanguage
-                        )
-                    );                 
-                }
-            }
+            //    if (remoteLanguage.ToLower() != supportedLanguage)
+            //    {
+            //        throw new Exception(
+            //            String.Format(
+            //                "Expected language '{0}' but got '{1}' which is not supported.",
+            //                supportedLanguage,
+            //                remoteLanguage
+            //            )
+            //        );                 
+            //    }
+            //}
 
             if (d.Attributes["fileuri"] != null)
             {

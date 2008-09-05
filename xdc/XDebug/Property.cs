@@ -1,6 +1,6 @@
 /*
  * Copyright (C), 2007, Mathieu Kooiman < xdc@scriptorama.nl> 
- * $Id$
+ * $Id: Property.cs 10 2007-04-29 13:39:20Z mathieuk $
  * 
  * This file is part of XDebugClient.
  *
@@ -75,6 +75,11 @@ namespace xdc.XDebug
                         char[] decoded_char = new char[charCount];
                         decoder.GetChars(todecode_byte, 0, todecode_byte.Length, decoded_char, 0);
                         string result = new String(decoded_char);
+
+                        // Lexikos: For now, it is not helpful to view past the end of a string.
+                        // Until a binary/hex view is implemented, truncate the value at \0.
+                        if (result.IndexOf('\0') != -1)
+                            result = result.Substring(0, result.IndexOf('\0'));
 
                         rootProperty.Value = result;
                     }

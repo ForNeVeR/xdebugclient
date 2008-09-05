@@ -1,6 +1,6 @@
 /*
  * Copyright (C), 2007, Mathieu Kooiman < xdc@scriptorama.nl> 
- * $Id$
+ * $Id: Command.cs 10 2007-04-29 13:39:20Z mathieuk $
  * 
  * This file is part of XDebugClient.
  *

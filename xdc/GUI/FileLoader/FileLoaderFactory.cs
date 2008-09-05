@@ -1,6 +1,6 @@
 /*
  * Copyright (C), 2007, Mathieu Kooiman < xdc@scriptorama.nl> 
- * $Id$
+ * $Id: FileLoaderFactory.cs 9 2007-04-29 13:36:27Z mathieuk $
  * 
  * This file is part of XDebugClient.
  *

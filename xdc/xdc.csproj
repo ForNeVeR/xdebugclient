@@ -25,7 +25,7 @@
     <ManifestCertificateThumbprint>3658B8999E253B8717E6256486EC4C1E7E6F8B81</ManifestCertificateThumbprint>
     <ManifestKeyFile>xdc_TemporaryKey.pfx</ManifestKeyFile>
     <GenerateManifests>true</GenerateManifests>
-    <SignManifests>true</SignManifests>
+    <SignManifests>false</SignManifests>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -54,11 +54,11 @@
   <ItemGroup>
     <Reference Include="Aga.Controls, Version=1.4.4.0, Culture=neutral, PublicKeyToken=fcc90fbf924463a3, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\..\Bureaublad\TreeHeum\Waa\TreeViewAdv\Aga.Controls\bin\Release\Aga.Controls.dll</HintPath>
+      <HintPath>bin\Aga.Controls.dll</HintPath>
     </Reference>
     <Reference Include="ICSharpCode.TextEditor, Version=2.0.0.1591, Culture=neutral, PublicKeyToken=4d61825e8dd49f1a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\..\..\..\program files\SharpDevelop\2.0\bin\ICSharpCode.TextEditor.dll</HintPath>
+      <HintPath>bin\ICSharpCode.TextEditor.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
@@ -70,7 +70,7 @@
     <Reference Include="System.Xml" />
     <Reference Include="WeifenLuo.WinFormsUI.Docking, Version=2.0.2649.16786, Culture=neutral, PublicKeyToken=d481317c817cec47, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\..\Bureaublad\TreeHeum\WeifenLuo.WinFormsUI.Docking.dll</HintPath>
+      <HintPath>bin\WeifenLuo.WinFormsUI.Docking.dll</HintPath>
     </Reference>
   </ItemGroup>
   <ItemGroup>
@@ -103,6 +103,7 @@
     <Compile Include="GUI\FileLoader\IFileLoader.cs" />
     <Compile Include="GUI\FileLoader\RewriteFileLoader.cs" />
     <Compile Include="GUI\FileLoader\SourceFileLoader.cs" />
+    <Compile Include="Syntax\AhkSyntaxModeProvider.cs" />
     <Compile Include="XDebug\ActiveMark.cs" />
     <Compile Include="XDebug\BreakpointManager.cs" />
     <Compile Include="Forms\SourceFileForm.cs">
@@ -161,13 +162,13 @@
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
     </Compile>
-    <None Include="app.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
-    <None Include="xdc_TemporaryKey.pfx" />
+    <EmbeddedResource Include="Syntax\AHK-Mode.xshd" />
     <Compile Include="Properties\Settings.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Settings.settings</DependentUpon>
@@ -194,6 +195,7 @@
     <Content Include="lgpl.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <EmbeddedResource Include="Syntax\SyntaxModes.xml" />
   </ItemGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

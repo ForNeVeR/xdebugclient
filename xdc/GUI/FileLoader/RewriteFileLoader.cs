@@ -1,6 +1,6 @@
 /*
  * Copyright (C), 2007, Mathieu Kooiman < xdc@scriptorama.nl> 
- * $Id$
+ * $Id: RewriteFileLoader.cs 19 2007-04-30 07:44:15Z mathieuk $
  * 
  * This file is part of XDebugClient.
  *
@@ -133,7 +133,7 @@ namespace xdc.GUI.FileLoader
 
                 /* This should have a way to also detect filename[1].php, filename[2].php for
                  * the FTP service. */
-                fileDialog.Filter = "PHP file|" + sourceFilename;
+                fileDialog.Filter = "Source file|" + sourceFilename; // Lexikos: Changed "PHP" to "Source"
                
                 if (fileDialog.ShowDialog() == DialogResult.OK)
                 {

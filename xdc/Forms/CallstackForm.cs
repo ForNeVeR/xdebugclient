@@ -1,6 +1,6 @@
 /*
  * Copyright (C), 2007, Mathieu Kooiman < xdc@scriptorama.nl> 
- * $Id$
+ * $Id: CallstackForm.cs 14 2007-04-29 17:32:40Z mathieuk $
  * 
  * This file is part of XDebugClient.
  *
@@ -48,8 +48,8 @@ namespace xdc.Forms
             treeView1.Nodes.Clear();
 
             foreach (StackEntry entry in stack)
-            {                
-                treeView1.Nodes.Add(entry.location + "() at " + entry.fileName + ":" + entry.lineNumber);
+            {   // Lexikos: Removed "()" before "at" since it doesn't always apply in AHK.
+                treeView1.Nodes.Add(entry.location + " at " + entry.fileName + ":" + entry.lineNumber);
             }
         }
 

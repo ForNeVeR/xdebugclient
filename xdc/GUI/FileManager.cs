@@ -1,6 +1,6 @@
 /*
  * Copyright (C), 2007, Mathieu Kooiman < xdc@scriptorama.nl> 
- * $Id$
+ * $Id: FileManager.cs 14 2007-04-29 17:32:40Z mathieuk $
  * 
  * This file is part of XDebugClient.
  *
